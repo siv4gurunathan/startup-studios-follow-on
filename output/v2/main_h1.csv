@@ -1,0 +1,10 @@
+,(1) raw,(2) controls,(3) controls + FE
+studio_d,+11.9 (7.5) p=0.115,+6.7 (7.6) p=0.376,+6.1 (7.5) p=0.419
+yc_d,+4.9** (2.3) p=0.032,+2.3 (2.3) p=0.326,+2.8 (2.4) p=0.231
+N,2016,2016,2016
+pseudo_R2,0.002,0.020,0.049
+converged,True,True,True
+clusters,268,268,268
+studio_minus_yc_pp,6.980,4.469,3.271
+studio_minus_yc_se,7.561,7.587,7.516
+studio_minus_yc_p,0.356,0.556,0.663

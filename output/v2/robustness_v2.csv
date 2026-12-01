@@ -1,0 +1,13 @@
+check,column,X,estimate_pp,se_pp,p,N,same_sign_as_main
+"R1 LPM (OLS), cluster=cell",(1) raw,studio_d,11.874967493627622,7.575849445203595,0.11700330807700032,2016,True
+"R1 LPM (OLS), cluster=cell",(2) controls,studio_d,6.8989569795555425,7.656635715969887,0.367565529325774,2016,True
+"R1 LPM (OLS), cluster=cell",(3) controls + FE,studio_d,6.4271034718257125,7.663080606648169,0.40163198214600415,2016,True
+"R1 LPM (OLS), cluster=cell",H2 (1) raw,studio_exec,4.491725768321521,18.66693827828381,0.8098460319293046,65,True
+R2 exact-name matches only,(1) raw,studio_d,16.39810081301412,8.361855166134124,0.049872008494849185,1876,True
+R2 exact-name matches only,(2) controls,studio_d,10.897409852927595,8.573727243386546,0.20372024518201703,1876,True
+R2 exact-name matches only,(3) controls + FE,studio_d,,,,1876,n/a
+R2 exact-name matches only,H2 (1) raw,studio_exec,4.444444444444468,20.08277527762214,0.8248539544417188,51,True
+R3 cluster by studio,(1) raw,studio_d,11.88798101181527,9.303723524530838,0.20133196802115494,2016,True
+R3 cluster by studio,(2) controls,studio_d,6.725909171395313,8.255432219989222,0.41522959030625106,2016,True
+R3 cluster by studio,(3) controls + FE,studio_d,6.093981209894187,7.930675103902904,0.44224580149189396,2016,True
+R3 cluster by studio,H2 (1) raw,studio_exec,4.491725768321508,11.690612527502736,0.7008180190684252,65,True

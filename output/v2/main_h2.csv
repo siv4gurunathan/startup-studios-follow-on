@@ -1,0 +1,7 @@
+,(1) raw,(2) controls,(3) controls + year FE
+studio_exec,+4.5 (18.7) p=0.810,,
+N,65,,
+pseudo_R2,0.001,,
+converged,True,,
+clusters,52,,
+error,,LinAlgError: Singular matrix,LinAlgError: Singular matrix

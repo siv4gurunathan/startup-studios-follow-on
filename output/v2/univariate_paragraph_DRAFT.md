@@ -1,0 +1,7 @@
+# C1. Stage-setting paragraph (DRAFT, rewrite or approve)
+
+All numbers come from `scripts/univariate_v2.py` run on `output/v2/analysis_sample_v2.csv` (21/10/2026). N per group matches the sample log (studio 65, YC 472, controls 1,479).
+
+**H1.** Studio-built start-ups raised a follow-on round within three years more often than matched ordinary start-ups: 52.3% against 40.4%, a difference of 11.9 percentage points (χ² = 3.63, p = 0.057), significant only at the 10% level, with just 65 studio firms. YC start-ups also raised more often than the controls (45.3%, +4.9 pp, p = 0.060), and studio firms did not differ significantly from YC firms (+7.0 pp, p = 0.29). Studio firms also differ from the controls in ways known to matter for funding: their first raise was about twice as large (median $2.3M against $1.0M; Wilcoxon z = 2.79, p = 0.005), and far fewer are based in California (25% against 47%). The raw difference may therefore partly reflect a larger first round and location rather than the studio itself. The logit regressions test whether the studio difference survives these controls and industry and year effects.
+
+**H2.** Within studio firms, those with a studio partner listed as an executive raised a follow-on round slightly *more* often (55.6% against 51.1%, +4.5 pp). This is the opposite of the expected sign, but with 18 and 47 firms the difference is far from significant (Fisher's exact p = 0.79), so the raw data give no clear pattern for the regression to explain.
