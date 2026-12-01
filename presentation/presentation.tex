@@ -1,0 +1,202 @@
+% ==============================================================================
+% ARM project presentation: startup studios and follow-on funding
+% Compile:  ./compile.sh   (Tectonic)
+% Six slides and 5 minutes; the title page and the appendix are not counted.
+% Layout follows the course template (Hypothesis / Data / Model and main result).
+% Every number comes from the Task 2 and Task 3 forms (scripts in ../scripts).
+% ==============================================================================
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme[progressbar=frametitle,block=fill,numbering=fraction]{metropolis}
+\usepackage{booktabs,tabularx,amsmath,array}
+\usepackage{xcolor}
+\usepackage{appendixnumberbeamer}
+\definecolor{accent}{HTML}{0F766E}
+\setbeamercolor{progress bar}{fg=accent}
+\setbeamercolor{title separator}{fg=accent}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% ---- Title page (not counted) -------------------------------------------------
+\title{Do Startup Studios Build Better-Funded Startups?}
+\subtitle{Do studio-built start-ups raise follow-on funding more often than YC and similar start-ups?}
+\author{Sivagurunathan Nathan}
+\institute{Advanced Research Methods, project presentation}
+\date{October 2026}
+
+\begin{document}
+\begin{frame}[plain,noframenumbering]
+\titlepage
+\end{frame}
+
+% ---- 1. Topic, question, why interesting --------------------------------------
+\begin{frame}{Research question}
+\begin{block}{Question}
+Do start-ups built by a \textbf{startup studio} raise follow-on funding more often than \textbf{Y Combinator} and similar US start-ups, 2012--2022?
+\end{block}
+\begin{itemize}
+  \item \textbf{X}: STUDIO $= 1$ if the start-up was built by a studio (portfolio lists + SEC filings)
+  \item \textbf{Y}: FOLLOW $= 1$ if it raised a new round within 3 years (second Form D)
+  \item \textbf{Why it matters}: studios build companies in-house and keep 50\%+ of them; they claim their companies do better, but hard evidence is thin. It matters for founders choosing a studio or an accelerator.
+\end{itemize}
+\end{frame}
+
+% ---- 2. Literature -------------------------------------------------------------
+\begin{frame}{Literature review: what we know, and the gap}
+\begin{itemize}
+  \item \textbf{Studios may help}: which studio builds a venture matters most for its funding (Patel \& Chan 2024); German company-builder firms grow faster, accelerator firms do not (Scheuplein \& Kahl 2017)
+  \item \textbf{But control has a price}: studios keep 50\%+ stakes (Coelsch-Foisner et al.\ 2026), and founders pay for a well-known backer (Hsu 2004)
+\end{itemize}
+\begin{block}{The gap}
+Among 4,673 studies retrieved, none compares studio companies with similar companies built outside studios on follow-on funding.
+\end{block}
+\end{frame}
+
+% ---- 3. Hypothesis -------------------------------------------------------------
+\begin{frame}{Hypothesis}
+\begin{block}{H1}
+Among young US tech start-ups first raising in 2012--2022, being built by a studio (STUDIO $= 1$) is associated with a higher probability of raising a new round within 3 years.
+\end{block}
+\begin{itemize}
+  \item \textbf{Why}: studios cut weak ideas early and give their companies more resources (Patel \& Chan 2024; Scheuplein \& Kahl 2017).
+  \item \textbf{Refuted if}: the marginal effect of STUDIO in the logit is zero or negative.
+\end{itemize}
+\medskip
+\textbf{H2}: among studio start-ups, a studio partner as executive (EXEC $= 1$) is associated with a \textbf{lower} probability of a new round, because outside investors may see less room for the founder (Coelsch-Foisner et al.\ 2026).
+\end{frame}
+
+% ---- 4. Data -------------------------------------------------------------------
+\begin{frame}{Data}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.46\textwidth}
+\small
+\begin{itemize}
+  \item \textbf{Source}: SEC Form D filings 2012--2025 (free), 16 studio portfolios, Y Combinator directory
+  \item \textbf{Sample}: young US tech start-ups, first raise 2012--2022, no biotech $\rightarrow$ \textbf{2,016} firms
+  \item \textbf{Y}: FOLLOW, new Form D within 3 years (0/1)
+  \item \textbf{X}: STUDIO $= 1$ for 65, YC $= 1$ for 472, similar start-ups (same industry, state, year) for 1,479
+  \item \textbf{Controls}: first-round size (ln), not-disclosed flag, tech hubs (CA, NY, MA, WA), industry and year
+\end{itemize}
+\end{column}
+\begin{column}{0.50\textwidth}
+\footnotesize
+\begin{tabular}{lrrrr}
+\toprule
+ & \textbf{N} & \textbf{Mean} & \textbf{Median} & \textbf{SD} \\
+\midrule
+FOLLOW & 2,016 & 0.420 & 0 & 0.494 \\
+STUDIO & 2,016 & 0.032 & 0 & 0.177 \\
+YC & 2,016 & 0.234 & 0 & 0.424 \\
+EXEC (studio only) & 65 & 0.277 & 0 & 0.451 \\
+ln first round (\$) & 1,892 & 13.84 & 14.22 & 2.20 \\
+California & 2,016 & 0.463 & 0 & 0.499 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\small
+Raw gap: 52.3\% of studio firms raised again vs.\ 40.4\% of similar start-ups ($z = 1.91$, $p = 0.06$); YC 45.3\%. Median first round \$2.3M vs.\ \$1.0M ($p < 0.01$).
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---- 5. Model and main result --------------------------------------------------
+\begin{frame}{Model and main result}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.52\textwidth}
+\footnotesize
+$\Pr(\text{FOLLOW}_i = 1) = \Lambda(\alpha + \beta\,\text{STUDIO}_i + \delta\,\text{YC}_i + \gamma'\text{Controls}_i + \mu_j + \tau_t)$
+
+\medskip
+\footnotesize
+\begin{tabular}{lccc}
+\toprule
+Dependent: FOLLOW & (1) & (2) & (3) \\
+\midrule
+STUDIO & $+11.9$ & $+6.7$ & $+6.1$ \\
+ & (7.5) & (7.6) & (7.5) \\
+YC & $+4.9$** & $+2.3$ & $+2.8$ \\
+ & (2.3) & (2.3) & (2.4) \\
+\midrule
+Controls & No & Yes & Yes \\
+Industry + year FE & No & No & Yes \\
+N & 2,016 & 2,016 & 2,016 \\
+Pseudo-$R^2$ & 0.002 & 0.020 & 0.049 \\
+\bottomrule
+\end{tabular}
+
+{\tiny Logit; average marginal effects in pp (SE in brackets), clustered by matching cell (268). *, **, ***: 10\%, 5\%, 1\%.\par}
+\end{column}
+\begin{column}{0.44\textwidth}
+\small
+\textbf{Result.} Column (3): a studio-built start-up is 6.1 pp more likely to raise again (40\% $\rightarrow$ about 46\%), but \textbf{not significant} ($p = 0.42$). The raw 11.9 pp gap halves once first-round size is controlled. H2: EXEC $+4.5$ pp ($p = 0.81$), not significant.
+
+\medskip
+\textbf{Robustness.} Planned in advance: linear model $+6.4$ pp ($p = 0.40$); cluster by studio $+6.1$ ($p = 0.44$); exact-name matches only $+10.9$ ($p = 0.20$, no FE). Always positive, never significant.
+\end{column}
+\end{columns}
+\end{frame}
+
+% ---- 6. Conclusion -------------------------------------------------------------
+\begin{frame}{Conclusion}
+\begin{itemize}
+  \item \textbf{What I found}: H1, studio companies \textbf{lean towards} raising more often (+6.1 pp), but not significantly; H2, no clear effect of a studio partner as executive.
+  \item \textbf{What it adds}: among the studies I retrieved, the first comparison of studio, YC and similar start-ups on follow-on funding, using free public data.
+  \item \textbf{Limits}: only 65 studio companies; studios may simply \textbf{pick} good ideas (selection).
+  \item \textbf{Next step}: more studios, or paid data (PitchBook) for rounds and exits.
+\end{itemize}
+\end{frame}
+
+% ==============================================================================
+% Backup slides (not presented; for questions)
+% ==============================================================================
+\appendix
+
+\begin{frame}{Appendix A: review matrix}
+\scriptsize
+\begin{tabular}{P{2.0cm}P{2.3cm}P{1.7cm}P{1.6cm}P{1.7cm}P{2.6cm}}
+\toprule
+\textbf{Paper} & \textbf{Sample} & \textbf{Y} & \textbf{X} & \textbf{Method} & \textbf{Finding} \\
+\midrule
+Patel \& Chan (2024) & 1,770 ventures, 350 studios, 34 countries & Funding, employees, exit & Which studio & Variance decomposition & Studio explains largest share: 32\% of funding \\
+Hassel et al.\ (2026) & 16 founders, 10 builders & None (qualitative) & Builder model & Interviews & Ventures ``produced'' with tight control \\
+Coelsch-Foisner (2026) & 16 studios, 50 interviews & None (qualitative) & Studio process & Case study & Studios keep 50\%+ stakes \\
+Scheuplein \& Kahl (2017) & 322 German firms, 2011--2015 & Employment growth & Company builder & OLS & Company builder $+0.66$**; accelerators n.s. \\
+Cohen et al.\ (2019) & 8 US accelerators, 37 ventures & Revenue, acquisitions & Programme design & Case study & Standardized programmes do better \\
+Hsu (2004) & 149 start-ups, 1990s & Offer accepted, valuation & VC reputation & Fixed-effects logit/OLS & Reputable VCs: 3$\times$ accepted, 10--14\% discount \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Appendix B: sample and cleaning log}
+\footnotesize
+\begin{tabular}{clr}
+\toprule
+\textbf{Step} & \textbf{Rule} & \textbf{Firms} \\
+\midrule
+0 & Master dataset: studio, YC and matched control firms in Form D & 3,717 \\
+1 & Keep only confirmed studio-built firms (drop 149 unclassified) & 3,568 \\
+2 & Drop firms with no new Form D in 2012--2025 & 3,566 \\
+3 & Drop biotech studios and biotech/pharma industries & 3,190 \\
+4 & Keep firms incorporated within 5 years at first raise & 3,105 \\
+5 & Keep first raises by 31/12/2022 (3-year window observed) & 2,599 \\
+6 & Drop controls whose matched firm was removed & 2,016 \\
+\midrule
+ & \textbf{Final sample} (65 studio, 472 YC, 1,479 controls) & \textbf{2,016} \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\textbf{Cleaning}: no duplicate companies; 124 undisclosed amounts kept with an indicator; first-raise amount winsorized at 1/99; raw files untouched; \texttt{run\_all.sh} reproduces every number.
+\end{frame}
+
+\begin{frame}{Appendix C: commitments (pre-analysis plan)}
+\small
+\begin{itemize}
+  \item \textbf{Plan v1 frozen 21/10/2026}, before any result: hypotheses, variables, sample rules, model, controls, clustering, three robustness checks, refutation thresholds ($\pm 5$ pp).
+  \item \textbf{Plan v2 (same day)}: H2 reported with the raw column only, because with 65 firms columns 2--3 cannot be estimated (perfect prediction). No other change.
+  \item \textbf{Main model}: logit, average marginal effects, SE clustered by matching cell.
+  \item \textbf{Robustness, fixed in advance}: (1) linear probability model, (2) exact-name matches only, (3) cluster by studio.
+  \item \textbf{Language}: ``associated with'', never ``causes''.
+\end{itemize}
+\end{frame}
+
+\end{document}

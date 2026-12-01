@@ -1,0 +1,199 @@
+% Cheat sheet: everything about the project at a glance, in simple words.
+% Every number comes from output/v2 and the task forms.
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=1.6cm]{geometry}
+\usepackage[sfdefault]{FiraSans}
+\usepackage{xcolor,booktabs,enumitem,titlesec,tabularx,array}
+\definecolor{accent}{HTML}{0F766E}
+\definecolor{soft}{HTML}{E6F2F1}
+\titleformat{\section}{\large\bfseries\color{accent}}{\thesection.}{6pt}{}
+\titlespacing*{\section}{0pt}{9pt}{3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{3pt}
+\setlist{leftmargin=*,itemsep=1pt,topsep=2pt}
+\newcommand{\qa}[2]{\item \textbf{#1}\\ #2}
+\newcommand{\key}[1]{\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}}
+\pagestyle{plain}
+
+\begin{document}
+
+{\LARGE\bfseries Project cheat sheet: startup studios and follow-on funding\par}
+\smallskip
+{\color{accent}Sivagurunathan Nathan, Advanced Research Methods. Read this before you present.\par}
+\medskip
+
+\key{\textbf{My project in 3 lines.} I check whether start-ups \textbf{built by a startup studio} raise a \textbf{new funding round within 3 years} more often than \textbf{Y Combinator} start-ups and \textbf{similar start-ups}. Studio companies raise again more often (+6.1 points), but the result is \textbf{not statistically significant}, so I can't confirm it. With only 65 studio companies, the honest answer is \textbf{``we don't know yet''}.}
+
+\section{The basic idea}
+\begin{itemize}
+  \item \textbf{What is a startup studio?} A company that \textbf{builds start-ups itself}: it finds the idea, hires the founder, gives money and staff, and usually keeps \textbf{50\% or more} of the company. Examples in my data: High Alpha, Atomic, Idealab, Betaworks, AlleyCorp, Pioneer Square Labs, Expa.
+  \item \textbf{How is it different from a VC?} A VC only \textbf{invests} in a company that already exists. A studio \textbf{creates} it.
+  \item \textbf{How is it different from Y Combinator (an accelerator)?} YC picks existing teams, gives a small amount of money for a small stake, and runs a 3-month programme. A studio starts the company from zero and keeps a big stake.
+  \item \textbf{Why is it interesting?} Studios say their companies do better, but I found very little hard evidence. It matters for a founder choosing between a studio and an accelerator. I first saw this model at Station F and Hexa.
+\end{itemize}
+
+\section{Research question, X and Y}
+\begin{itemize}
+  \item \textbf{Question}: Do start-ups built by a startup studio raise follow-on funding more often than Y Combinator and similar US start-ups, 2012--2022?
+  \item \textbf{Y (outcome)}: FOLLOW = 1 if the company filed a \textbf{second new Form D within 3 years} of its first one (= it raised a new round). Otherwise 0.
+  \item \textbf{X (main variable)}: STUDIO = 1 if the company was \textbf{built} by a studio. YC = 1 if it is a Y Combinator company. The base group is the similar start-ups.
+  \item \textbf{X for H2}: EXEC = 1 if a studio partner is listed as an \textbf{executive officer} of the company in its Form D.
+  \item \textbf{Controls}: size of the first round (in logs), a flag if the amount is not disclosed, tech hubs (California, New York, Massachusetts, Washington), industry and year.
+\end{itemize}
+
+\section{Hypotheses}
+\begin{itemize}
+  \item \textbf{H1 (+)}: studio-built start-ups are \textbf{more likely} to raise a new round. \emph{Why}: studios drop weak ideas early and give their companies more resources. \emph{Refuted if}: the effect is zero or negative.
+  \item \textbf{H2 ($-$)}: among studio companies, a studio partner as executive makes a new round \textbf{less likely}. \emph{Why}: outside investors may see less room for the founder (``control has a price'').
+  \item \textbf{My rule for ``meaningful''}: an effect of \textbf{5 percentage points} or more. I fixed this before seeing results.
+\end{itemize}
+
+\section{Literature (6 papers I read)}
+\begin{tabularx}{\linewidth}{>{\bfseries\raggedright\arraybackslash}p{4.0cm}X}
+\toprule
+Patel \& Chan (2024) & 1,770 ventures from 350 studios. \textbf{Which studio} builds a venture explains the biggest share of its funding (32\%). Closest paper; they say a comparison with non-studio firms is missing. \\
+Scheuplein \& Kahl (2017) & 322 German firms. Company-builder firms grew jobs faster; accelerator firms did not. \\
+Coelsch-Foisner et al.\ (2026) & 16 studios, 50 interviews. Studios keep \textbf{50\%+ stakes} (control has a price). \\
+Hassel et al.\ (2026) & Interviews with 16 founders and 10 builders. Ventures are ``produced'' with tight control. \\
+Cohen et al.\ (2019) & 8 US accelerators. Standardised programmes do better. \\
+Hsu (2004) & 149 start-ups. Founders accept \textbf{10--14\% lower valuations} to get a famous VC. \\
+\bottomrule
+\end{tabularx}
+
+\textbf{Two camps}: \emph{studios help} (Patel \& Chan; Scheuplein \& Kahl) vs.\ \emph{control has a price} (Coelsch-Foisner; Hsu).\\
+\textbf{The gap}: among \textbf{4,673 studies} I retrieved, none compares studio companies with similar companies built outside studios on follow-on funding.
+
+\section{Data: where it comes from}
+\begin{itemize}
+  \item \textbf{SEC Form D}: a form US companies must file with the SEC within 15 days of raising private money. It is \textbf{free and public}. I used the SEC's quarterly data sets, 2012Q1 to 2025Q4 (56 files).
+  \item \textbf{Studio portfolios}: hand-collected from \textbf{16 US studios'} websites, plus old versions from the \textbf{Wayback Machine} for companies the studios removed.
+  \item \textbf{``Built'' vs.\ ``invested''}: a company counts as studio-built if the website says so, \textbf{or} a studio team member appears in its Form D. Unclear cases (149) were dropped.
+  \item \textbf{Y Combinator}: the yc-oss public directory (unofficial), batches 2012--2023.
+  \item \textbf{Matching names}: company names were cleaned and matched to Form D: \emph{exact} match or \emph{partial (core)} match.
+  \item \textbf{Similar start-ups (controls)}: young US companies in the \textbf{same industry, state and first-raise year} as a studio or YC company. They are \textbf{not necessarily VC-backed}.
+\end{itemize}
+
+\section{Sample: how I got to 2,016}
+\begin{tabular}{clr}
+\toprule
+\textbf{Step} & \textbf{What I did} & \textbf{Firms left} \\
+\midrule
+0 & Master dataset (studio, YC, matched controls) & 3,717 \\
+1 & Keep only confirmed studio-built firms (drop 149 unclear) & 3,568 \\
+2 & Drop firms with no new Form D in 2012--2025 & 3,566 \\
+3 & Drop biotech/pharma (different funding cycles) & 3,190 \\
+4 & Keep young firms (incorporated within 5 years of first raise) & 3,105 \\
+5 & Keep first raises up to end-2022 (so the full 3 years are visible) & 2,599 \\
+6 & Drop controls whose matched firm was removed & \textbf{2,016} \\
+\bottomrule
+\end{tabular}
+
+\textbf{Final}: \textbf{65 studio}, \textbf{472 YC}, \textbf{1,479 similar} start-ups. Tech only, US only.\\
+\textbf{Cleaning}: no duplicates; raw files never changed; 124 firms did not disclose their amount (kept, with a 0/1 flag); amounts winsorized at 1\% and 99\% (extreme values capped); one script (\texttt{run\_all.sh}) rebuilds every number.
+
+\section{Raw numbers (before any model)}
+\begin{tabular}{lccc}
+\toprule
+ & \textbf{Studio} & \textbf{YC} & \textbf{Similar} \\
+\midrule
+Firms & 65 & 472 & 1,479 \\
+Raised again within 3 years & \textbf{52.3\%} & 45.3\% & 40.4\% \\
+Median first round & \$2.3M & \$2.6M & \$1.0M \\
+\bottomrule
+\end{tabular}
+
+\begin{itemize}
+  \item Studio vs.\ similar: +11.9 points, $p = 0.06$ (borderline, two-proportion test).
+  \item Studio vs.\ YC: +7.0 points, $p = 0.29$ (not significant).
+  \item First round: studio \$2.3M vs.\ similar \$1.0M, $p < 0.01$ (Wilcoxon test). This is why the gap shrinks once I control for size.
+  \item No problem with variables moving together: highest correlation 0.36; VIF between 1.01 and 1.38.
+\end{itemize}
+
+\section{The model, in simple words}
+\begin{itemize}
+  \item \textbf{Logit}: because Y is yes/no (0/1). A logit keeps predicted chances between 0\% and 100\%.
+  \item \textbf{Average marginal effects}: I turn the logit into \textbf{percentage points} so it is easy to read: ``studio companies are X points more likely to raise again''.
+  \item \textbf{Three columns}: (1) raw, (2) + controls, (3) + industry and year fixed effects. Column (3) is my main result.
+  \item \textbf{Fixed effects}: compare firms only with firms from the same industry and the same year (removes ``hot year'' or ``hot industry'' effects).
+  \item \textbf{Clustered standard errors}: firms in the same matching group (industry $\times$ state $\times$ year, 268 groups) may be alike, so I don't treat them as fully independent.
+  \item \textbf{Pseudo-$R^2$} (0.002 / 0.020 / 0.049): a logit has no normal $R^2$. Low values are normal: funding depends on many things I can't see.
+\end{itemize}
+
+\section{Main result}
+\key{\textbf{H1}: studio-built start-ups are \textbf{6.1 points} more likely to raise again (from about \textbf{40\% to about 46\%}). Standard error 7.5, $p = 0.42$, \textbf{not significant}. 95\% confidence interval: \textbf{$-$8.6 to +20.8 points}. The interval includes zero \emph{and} large effects, so H1 is \textbf{inconclusive}: not confirmed, not refuted.}
+
+\begin{itemize}
+  \item \textbf{Why it falls from 11.9 to 6.1}: studio companies start with \textbf{bigger first rounds}. Once I compare companies of the same size, much of the gap disappears.
+  \item \textbf{YC}: +4.9 points raw (significant at 5\%), +2.8 in column 3 (not significant).
+  \item \textbf{Studio vs.\ YC directly}: +3.3 points, $p = 0.66$. No significant difference.
+  \item \textbf{H2}: 18 studio firms with a partner as executive vs.\ 47 without. 55.6\% vs.\ 51.1\% raised again: \textbf{+4.5 points}, $p = 0.81$ (Fisher test also $p = 0.79$). Opposite sign to H2, not significant. Only the raw column could be run: with 65 firms the bigger models break (some groups all raised, or none did).
+  \item \textbf{Side finding}: California firms are about 13 points \emph{less} likely to file again. Probably a filing habit (California firms may raise without new Form Ds), not a real effect.
+\end{itemize}
+
+\section{Robustness (3 checks, chosen before the results)}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Check} & \textbf{Studio effect} & \textbf{$p$} \\
+\midrule
+Main result (logit) & +6.1 & 0.42 \\
+Linear probability model (plain OLS) & +6.4 & 0.40 \\
+Cluster by studio & +6.1 & 0.44 \\
+Exact name matches only (no fixed effects) & +10.9 & 0.20 \\
+\bottomrule
+\end{tabular}
+
+\textbf{Message}: always positive, never significant. For exact names, the full model with fixed effects could not be run (too few firms), so I show the version without them.
+
+\section{Rules I followed (good to mention)}
+\begin{itemize}
+  \item \textbf{Pre-analysis plan}: written and frozen on 21/10/2026 \textbf{before} any result. Version 2 (same day) changed only H2, because the bigger H2 models could not run. Nothing else changed.
+  \item \textbf{One main model}, three planned checks. No searching for a ``nicer'' result.
+  \item \textbf{``Associated with''}, never ``causes''.
+  \item Raw data never edited; every change made in a new file.
+\end{itemize}
+
+\section{Limits (be honest about these)}
+\begin{itemize}
+  \item \textbf{Small sample}: only \textbf{65 studio companies}, so the estimate is imprecise.
+  \item \textbf{Selection}: studios may simply \textbf{pick good ideas}. I can't separate picking from helping. Comparing with YC (also selective) helps a bit.
+  \item \textbf{Form D misses some rounds}: not every round is filed. This affects all groups, so it should not favour studios.
+  \item \textbf{Name matching} can be wrong: that is why I run the exact-name check.
+  \item \textbf{Portfolio lists} come from studio websites: studios may hide failures (I used the Wayback Machine to reduce this).
+  \item \textbf{H2}: partner lists show only current partners, which pushes the effect towards zero.
+  \item \textbf{Outcome is narrow}: a new round is not success. No data on exits or valuations.
+\end{itemize}
+
+\section{Likely questions and short answers}
+\begin{itemize}
+\qa{``Your result isn't significant. So what did you find?''}{The direction is positive (+6 points) in every check, but with 65 studio firms the estimate is too noisy. A null result is still a result: studios' claims are not backed by this data.}
+\qa{``Do studios cause better funding?''}{I can't say that. Studios choose their ideas, so it could be selection. I only say ``associated with''.}
+\qa{``What is Form D?''}{The form US start-ups file with the SEC when they raise private money. It is free and public, so I can follow each company's rounds.}
+\qa{``Why not use PitchBook or Crunchbase?''}{No access, and I wanted free, public, reproducible data. PitchBook is my next step.}
+\qa{``Who are the similar start-ups?''}{Young US companies in the same industry, state and year that raised money but were not built by a studio or YC. Not necessarily VC-backed.}
+\qa{``Why a logit and not OLS?''}{Y is yes/no; a logit keeps chances between 0 and 100\%. I also ran OLS as a check: same answer (+6.4).}
+\qa{``What does +6.1 percentage points mean?''}{Out of 100 similar start-ups, about 40 raise again; for studio companies it would be about 46.}
+\qa{``What would make the result significant?''}{Mainly more studio companies. The effect size is meaningful; the sample is just too small.}
+\qa{``Why 3 years?''}{Long enough for a typical next round. I only kept first raises up to 2022 so every firm has a full 3 years.}
+\qa{``Why drop biotech?''}{Biotech funding cycles are much longer and different. I also dropped the two biotech studios (Flagship, Third Rock).}
+\qa{``How do you know a company was built, not just funded, by a studio?''}{The studio's website says so, or a studio team member is listed in the company's Form D. Unclear cases were dropped.}
+\qa{``Why did the effect shrink from 11.9 to 6.1?''}{Studio companies start with bigger first rounds. Comparing companies of the same size removes much of the gap.}
+\qa{``Why cluster by matching cell?''}{Firms in the same industry, state and year are alike, so their errors are not independent.}
+\qa{``Why only 65 studio companies?''}{Only companies I could confirm as studio-built, find in Form D, young, tech, with a full 3-year window.}
+\qa{``What did you learn / what is the contribution?''}{Among the studies I retrieved, the first comparison of studio, YC and similar start-ups on follow-on funding, with free data that anyone can rebuild.}
+\end{itemize}
+
+\section{Numbers to remember}
+\begin{tabular}{ll}
+\toprule
+Sample & 2,016 = 65 studio + 472 YC + 1,479 similar \\
+Raised again (raw) & 52\% studio, 45\% YC, 40\% similar \\
+Main effect (column 3) & +6.1 points, $p = 0.42$, CI $-8.6$ to $+20.8$ \\
+Economic meaning & 40\% $\rightarrow$ about 46\% \\
+H2 & +4.5 points, $p = 0.81$ \\
+Robustness & +6.1 to +10.9, never significant \\
+Median first round & \$2.3M studio vs.\ \$1.0M similar \\
+Studios / data period & 16 studios; Form D 2012--2025; first raises 2012--2022 \\
+Plan frozen & 21/10/2026 \\
+\bottomrule
+\end{tabular}
+
+\end{document}
