@@ -10,7 +10,7 @@ Advanced Research Methods project by Sivagurunathan Nathan (2026).
 
 | Folder | Contents |
 |---|---|
-| `presentation/` | Slides (`presentation.pdf`, Beamer source), speaker notes and a one-glance cheat sheet |
+| `presentation/` | Project slides (`presentation.pdf`) |
 | `scripts/` | Python scripts for every step: name matching, sample building, tests, logit, robustness |
 | `run_all.sh` | Rebuilds every dataset and table into a new `output/rerun_<date>/` folder |
 | `data/` | Hand-collected studio portfolios and the filtered Y Combinator list |
@@ -34,5 +34,3 @@ Y = 1 if a company filed a second new Form D within 3 years of its first one. X 
 pip install pandas numpy statsmodels scipy
 sh run_all.sh
 ```
-
-The slides compile with Tectonic: `tectonic presentation/presentation.tex`.
